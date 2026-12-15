@@ -1,0 +1,633 @@
+{
+  "platform": "nascar",
+  "operationCount": 18,
+  "operationIds": [
+    "nascar-driver-standings",
+    "nascar-final-driver-standings",
+    "nascar-lap-averages",
+    "nascar-lap-notes",
+    "nascar-lap-times",
+    "nascar-live-feed",
+    "nascar-live-points",
+    "nascar-loop-data",
+    "nascar-manufacturer-standings",
+    "nascar-owner-standings",
+    "nascar-pit-stops",
+    "nascar-race-live-feed",
+    "nascar-race-weekend",
+    "nascar-races",
+    "nascar-schedule",
+    "nascar-season-races",
+    "nascar-series",
+    "nascar-tracks"
+  ],
+  "methods": {
+    "live_feed": "nascar-live-feed",
+    "live_points": "nascar-live-points",
+    "lap_averages": "nascar-lap-averages",
+    "lap_notes": "nascar-lap-notes",
+    "lap_times": "nascar-lap-times",
+    "race_live_feed": "nascar-race-live-feed",
+    "loop_data": "nascar-loop-data",
+    "pit_stops": "nascar-pit-stops",
+    "races": "nascar-races",
+    "season_races": "nascar-season-races",
+    "schedule": "nascar-schedule",
+    "series": "nascar-series",
+    "driver_standings": "nascar-driver-standings",
+    "final_driver_standings": "nascar-final-driver-standings",
+    "manufacturer_standings": "nascar-manufacturer-standings",
+    "owner_standings": "nascar-owner-standings",
+    "tracks": "nascar-tracks",
+    "race_weekend": "nascar-race-weekend"
+  },
+  "operations": {
+    "nascar-live-feed": {
+      "id": "nascar-live-feed",
+      "method": "GET",
+      "path": "/nascar/live-feed",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-live-points": {
+      "id": "nascar-live-points",
+      "method": "GET",
+      "path": "/nascar/live-points",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-lap-averages": {
+      "id": "nascar-lap-averages",
+      "method": "GET",
+      "path": "/nascar/race/{season}/{series}/{race}/lap-averages",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from the selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-lap-notes": {
+      "id": "nascar-lap-notes",
+      "method": "GET",
+      "path": "/nascar/race/{season}/{series}/{race}/lap-notes",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from the selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-lap-times": {
+      "id": "nascar-lap-times",
+      "method": "GET",
+      "path": "/nascar/race/{season}/{series}/{race}/lap-times",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [
+        {
+          "name": "driver_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from the selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Optional NASCAR driver id (NASCARDriverID) to keep one car's laps",
+          "in": "query",
+          "name": "driver_id",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-race-live-feed": {
+      "id": "nascar-race-live-feed",
+      "method": "GET",
+      "path": "/nascar/race/{season}/{series}/{race}/live-feed",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from the selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-loop-data": {
+      "id": "nascar-loop-data",
+      "method": "GET",
+      "path": "/nascar/race/{season}/{series}/{race}/loop-data",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from the selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-pit-stops": {
+      "id": "nascar-pit-stops",
+      "method": "GET",
+      "path": "/nascar/race/{season}/{series}/{race}/pit-stops",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from the selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-races": {
+      "id": "nascar-races",
+      "method": "GET",
+      "path": "/nascar/races",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-season-races": {
+      "id": "nascar-season-races",
+      "method": "GET",
+      "path": "/nascar/races/{season}",
+      "pathParams": [
+        "season"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season year",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-schedule": {
+      "id": "nascar-schedule",
+      "method": "GET",
+      "path": "/nascar/schedule/{season}/{series}",
+      "pathParams": [
+        "season",
+        "series"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-series": {
+      "id": "nascar-series",
+      "method": "GET",
+      "path": "/nascar/series",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published native season; omission uses current UTC year",
+          "in": "query",
+          "name": "season",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-driver-standings": {
+      "id": "nascar-driver-standings",
+      "method": "GET",
+      "path": "/nascar/standings/drivers/{series}",
+      "pathParams": [
+        "series"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Source series ID from series discovery (current season)",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-final-driver-standings": {
+      "id": "nascar-final-driver-standings",
+      "method": "GET",
+      "path": "/nascar/standings/final-drivers/{season}/{series}",
+      "pathParams": [
+        "season",
+        "series"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-manufacturer-standings": {
+      "id": "nascar-manufacturer-standings",
+      "method": "GET",
+      "path": "/nascar/standings/manufacturers/{season}/{series}",
+      "pathParams": [
+        "season",
+        "series"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-owner-standings": {
+      "id": "nascar-owner-standings",
+      "method": "GET",
+      "path": "/nascar/standings/owners/{season}/{series}",
+      "pathParams": [
+        "season",
+        "series"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-tracks": {
+      "id": "nascar-tracks",
+      "method": "GET",
+      "path": "/nascar/tracks",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nascar-race-weekend": {
+      "id": "nascar-race-weekend",
+      "method": "GET",
+      "path": "/nascar/weekend/{season}/{series}/{race}",
+      "pathParams": [
+        "season",
+        "series",
+        "race"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit native season",
+          "in": "path",
+          "name": "season",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source series ID from series/race discovery",
+          "in": "path",
+          "name": "series",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Source race ID from selected season and series",
+          "in": "path",
+          "name": "race",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
